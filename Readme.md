@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Robonyx — IIIT NR Robotics & Electronics Club Website
 
-## Getting Started
+Welcome! This repository contains the official website for Robonyx — the Robotics & Electronics club of IIIT Nagpur (IIIT NR). The site is built with Next.js and is intended to showcase club activities, projects, resources, events, and team members.
 
-First, run the development server:
+## What you'll find here
+- A responsive Next.js (App Router) website under `app/`.
+- Reusable UI components in `components/` (hero, team, projects, resources, etc.).
+- Static assets (images, logos, video) inside the `public/` folder.
+- Utility code in `lib/` and small UI primitives in `components/ui/`.
+
+## Tech stack
+- Next.js (React)
+- Tailwind CSS
+- Framer Motion (animations)
+- lucide-react (icons)
+- Docker + docker-compose (development container)
+
+## Quick start (local)
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Run the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Notes:
+- The main pages live in `app/` (e.g. `app/page.tsx`).
+- Edit components in `components/` and the site will hot-reload during development.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Running with Docker (recommended for consistent dev env)
+This project includes a `Dockerfile` and `docker-compose.yml` for local development. To build and run the dev container:
 
-## Learn More
+```bash
+# build and start in detached mode
+docker compose up --build -d
 
-To learn more about Next.js, take a look at the following resources:
+# view logs (optional)
+docker compose logs -f
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# stop
+docker compose down
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If you make edits to static assets in `public/` (images, etc.) and changes don't appear, remove the Next.js cache and restart the container:
 
-## Deploy on Vercel
+```bash
+rm -rf .next
+docker compose down
+docker compose up --build -d
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Adding or updating team members
+- Edit `components/team-section.tsx` — the `teamMembers` array defines `name`, `role`, `specialization`, `image` (path from `/public`), and social links.
+- Place portrait images in `public/` and reference them with a leading slash (for example `/Athar.jpg`). Filenames are case-sensitive on Linux.
+- After changing images, you may need to restart the dev server when running inside Docker so the `.next` cache picks up the new file.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project structure (high level)
+```
+app/                 # Next.js App Router pages and layout
+components/          # UI components used across the site
+  ui/                # small reusable primitives (button, input, card...)
+lib/                 # utilities
+public/              # static images and assets
+Dockerfile
+docker-compose.yml
+package.json
+```
+
+## Contributing
+Bug fixes, content updates, and improvements are welcome.
+
+Suggested workflow:
+1. Fork the repo and create a feature branch.
+2. Run and test locally or in Docker.
+3. Open a pull request with a clear description of your change.
+
+Please include any notes about adding images (they must go in `public/`) or changes to `components/team-section.tsx` when updating the team page.
+
+## Troubleshooting
+- Missing images: ensure the filename in the `teamMembers` array exactly matches the filename in `public/` (case-sensitive on Linux). If using Docker, clear `.next` and restart the dev server.
+- Port conflicts: dev server uses port `3000` by default. If that port is busy, stop the other process or change configuration.
+
+## Contact
+For site content, access, or design changes, contact the club maintainers or open an issue in this repository.
+
+---
+
+If you'd like, I can also:
+- Add a small script to verify that every image referenced in `components/` exists in `public/`.
+- Add a short developer guide for contributors.

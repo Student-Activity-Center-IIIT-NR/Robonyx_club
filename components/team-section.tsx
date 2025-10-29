@@ -83,7 +83,7 @@ const teamMembers = [
 		name: "MD. Athar Sharif",
 		role: "Core Member",
 		specialization: "ROS & Gazebo",
-		image: "/Ather.jpeg?height=300&width=300",
+		image: "/Athar.jpg?height=300&width=300",
 		github: "https://github.com/sharifmdathar",
 		linkedin:
 			"https://www.linkedin.com/in/md-athar-sharif-ba90a630a",
