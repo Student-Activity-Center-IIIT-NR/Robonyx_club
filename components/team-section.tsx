@@ -84,10 +84,10 @@ const teamMembers = [
 		role: "Core Member",
 		specialization: "ROS & Gazebo",
 		image: "/Ather.jpeg?height=300&width=300",
-		github: "#",
+		github: "https://github.com/sharifmdathar",
 		linkedin:
-			"#",
-		email: "athar24100@iiitnr.edu.in",
+			"https://www.linkedin.com/in/md-athar-sharif-ba90a630a",
+		email: "md24100@iiitnr.edu.in",
 		icon: Code,
 	},
 ];
