@@ -77,7 +77,18 @@ const teamMembers = [
 		linkedin:
 			"https://www.linkedin.com/in/shourya-vaidhya-jain-80a576329?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
 		email: "shourya24101@iiitnr.edu.in",
-		icon: Wrench,
+		icon: Brain,
+	},
+	{
+		name: "MD. Athar Sharif",
+		role: "Core Member",
+		specialization: "ROS & Gazebo",
+		image: "/Athar.jpg?height=300&width=300",
+		github: "https://github.com/sharifmdathar",
+		linkedin:
+			"https://www.linkedin.com/in/md-athar-sharif-ba90a630a",
+		email: "md24100@iiitnr.edu.in",
+		icon: Code,
 	},
 ];
 
